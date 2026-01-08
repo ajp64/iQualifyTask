@@ -72,6 +72,7 @@ const userController = require('./controllers/user');
 const apiController = require('./controllers/api');
 const aiController = require('./controllers/ai');
 const contactController = require('./controllers/contact');
+const membersController = require('./controllers/members');
 
 /**
  * API keys and Passport configuration.
@@ -209,6 +210,7 @@ app.post('/account/password', passportConfig.isAuthenticated, userController.pos
 app.post('/account/delete', passportConfig.isAuthenticated, userController.postDeleteAccount);
 app.post('/account/logout-everywhere', passportConfig.isAuthenticated, userController.postLogoutEverywhere);
 app.get('/account/unlink/:provider', passportConfig.isAuthenticated, userController.getOauthUnlink);
+app.get('/members', passportConfig.isAuthenticated, membersController.getMembers);
 
 /**
  * API examples routes.

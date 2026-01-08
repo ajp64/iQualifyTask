@@ -1,0 +1,21 @@
+extends layout
+
+block head
+  if sitekey
+    script(src='https://www.google.com/recaptcha/enterprise.js', async='', defer='')
+
+block content
+  .pb-2.mt-2.mb-4.border-bottom
+    h3 Members
+
+    if members.length
+      .list-group
+        each member in members
+          .list-group-item
+            if member.name
+              h5.mb-1= member.name
+            else
+              h5.mb-1= member.email
+
+    else
+      p No members found.
