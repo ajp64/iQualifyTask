@@ -55,7 +55,7 @@ passport.use(
           if (isMatch) {
             return done(null, user);
           }
-          return done(null, false, { msg: 'Invalid email or password.' });
+          return done(null, false, { msg: 'Incorrect email or password.' });
         });
       })
       .catch((err) => done(err));
